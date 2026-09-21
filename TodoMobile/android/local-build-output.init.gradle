@@ -1,0 +1,9 @@
+// Keep generated Gradle files out of OneDrive, which can lock them while syncing.
+def outputRoot = new File(System.getenv('LOCALAPPDATA'), 'FocusflowGradleBuilds')
+gradle.beforeProject { project ->
+    // React Native generates autolinking files in the root project's default build directory.
+    if (project.path != ':' && project.path != ':app') {
+        def relativePath = project.path.substring(1).replace(':', File.separator)
+        project.layout.buildDirectory.set(new File(outputRoot, relativePath))
+    }
+}
